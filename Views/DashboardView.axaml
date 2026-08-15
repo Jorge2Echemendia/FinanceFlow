@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FinanceFlow.Presentation.ViewModels"
+             xmlns:beh="using:FinanceFlow.Presentation.Behaviors"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+             x:Class="FinanceFlow.Presentation.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel"
+             Background="{DynamicResource ContentBackgroundBrush}">
+
+    <DockPanel Margin="20">
+        <!-- Mensaje de error -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,10" Padding="12" 
+                Background="#FFEBEE" BorderBrush="#D32F2F"
+                BorderThickness="1" CornerRadius="6" 
+                IsVisible="{Binding HasError}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#C62828" FontWeight="Bold" />
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="20">
+
+                <!-- Título -->
+                <TextBlock Text="📊 Dashboard" Classes="h1" />
+
+                <!-- Indicadores principales (KPIs) -->
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+                    <Border Grid.Column="0" Classes="card" Padding="16,12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Ingresos Totales" Classes="subtle" />
+                            <TextBlock Text="{Binding TotalRevenue, Converter={StaticResource CurrencyConverter}}" 
+                                       FontSize="22" FontWeight="Bold" 
+                                       Foreground="{DynamicResource HeaderForegroundBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Classes="card" Padding="16,12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Ganancias Totales" Classes="subtle" />
+                            <TextBlock Text="{Binding TotalGain, Converter={StaticResource CurrencyConverter}}" 
+                                       FontSize="22" FontWeight="Bold" 
+                                       Foreground="{DynamicResource HeaderForegroundBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Classes="card" Padding="16,12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Mejor Producto" Classes="subtle" />
+                            <TextBlock Text="{Binding BestProductName}" FontSize="16" FontWeight="Bold" 
+                                       Foreground="{DynamicResource HeaderForegroundBrush}" 
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding BestProductGain, Converter={StaticResource CurrencyConverter}}" 
+                                       FontSize="14" Foreground="{DynamicResource PrimaryBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Classes="card" Padding="16,12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Pérdidas por No Vender" Classes="subtle" />
+                            <TextBlock Text="{Binding LostRevenue, Converter={StaticResource CurrencyConverter}}" 
+                                       FontSize="22" FontWeight="Bold" 
+                                       Foreground="{DynamicResource HeaderForegroundBrush}" />
+                            <TextBlock Text="{Binding ProductCount, StringFormat='{}{0} productos'}" 
+                                       Classes="subtle" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Gráfico de ventas -->
+                <Border Classes="card" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="📈 Últimas 5 Ventas" Classes="h2" />
+                        <lvc:CartesianChart Height="260"
+                                            Series="{Binding SalesSeries}"
+                                            XAxes="{Binding SalesXAxes}"
+                                            YAxes="{Binding SalesYAxes}"
+                                            LegendPosition="Top" />
+                        <TextBlock Text="No hay ventas registradas todavía." 
+                                   Classes="subtle"
+                                   HorizontalAlignment="Center"
+                                   IsVisible="{Binding !HasSales}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Tabla de ventas recientes -->
+                <Border Classes="card" Padding="0">
+                    <StackPanel Spacing="0">
+                        <TextBlock Text="📋 Detalle de últimas ventas" Classes="h2" Margin="16,12,16,0" />
+                        <DataGrid ItemsSource="{Binding RecentSales}"
+                                  beh:DataGridRowResizeBehavior.EnableRowResize="True"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  MaxHeight="220"
+                                  Margin="0,8,0,0"
+                                  SelectionMode="Single">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Producto" Binding="{Binding ProductName}" Width="*" />
+                                <DataGridTextColumn Header="Período" Binding="{Binding PeriodNumber}" Width="80" />
+                                <DataGridTextColumn Header="Cant. Esp" Binding="{Binding ExpectedQuantity}" Width="100" />
+                                <DataGridTextColumn Header="Cant. Real" Binding="{Binding ActualQuantity}" Width="90" />
+                                <DataGridTextColumn Header="Ingreso Real" Binding="{Binding ActualRevenue, Converter={StaticResource CurrencyConverter}}" Width="120" />
+                                <DataGridTextColumn Header="Ganancia" Binding="{Binding ActualGain, Converter={StaticResource CurrencyConverter}}" Width="120" />
+                                <DataGridTextColumn Header="Pérdida" Binding="{Binding LostRevenue, Converter={StaticResource CurrencyConverter}}" Width="120" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Gráfico de simulaciones -->
+                <Border Classes="card" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="📈 Últimas 5 Simulaciones" Classes="h2" />
+                        <lvc:CartesianChart Height="260"
+                                            Series="{Binding SimulationSeries}"
+                                            XAxes="{Binding SimulationXAxes}"
+                                            YAxes="{Binding SimulationYAxes}"
+                                            LegendPosition="Top" />
+                        <TextBlock Text="No hay simulaciones registradas todavía." 
+                                   Classes="subtle"
+                                   HorizontalAlignment="Center"
+                                   IsVisible="{Binding !HasSimulations}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Tabla de simulaciones recientes -->
+                <Border Classes="card" Padding="0">
+                    <StackPanel Spacing="0">
+                        <TextBlock Text="📋 Detalle de últimas simulaciones" Classes="h2" Margin="16,12,16,0" />
+                        <DataGrid ItemsSource="{Binding RecentSimulations}"
+                                  beh:DataGridRowResizeBehavior.EnableRowResize="True"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  MaxHeight="220"
+                                  Margin="0,8,0,0"
+                                  SelectionMode="Single">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="Capital Inicial" Binding="{Binding InitialCapital, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                                <DataGridTextColumn Header="Capital Final" Binding="{Binding FinalCapital, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                                <DataGridTextColumn Header="Total Invertido" Binding="{Binding TotalInvested, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                                <DataGridTextColumn Header="Ganancia Neta" Binding="{Binding NetGain, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                                <DataGridTextColumn Header="Períodos" Binding="{Binding TotalPeriods}" Width="90" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

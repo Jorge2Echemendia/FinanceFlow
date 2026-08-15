@@ -1,0 +1,122 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:FinanceFlow.Presentation.Converters"
+             x:Class="FinanceFlow.Presentation.App"
+             xmlns:local="using:FinanceFlow.Presentation"
+             RequestedThemeVariant="Light">
+
+    <Application.Resources>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#1565C0" />
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#0D47A1" />
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#E3F2FD" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#1976D2" />
+        <SolidColorBrush x:Key="HoverBrush" Color="#BBDEFB" />
+        <SolidColorBrush x:Key="ContentBackgroundBrush" Color="#FF7249CB" />
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FF2248F0" />
+        <SolidColorBrush x:Key="ContentForegroundBrush" Color="#212121" />
+        <SolidColorBrush x:Key="SubtleForegroundBrush" Color="#757575" />
+        <SolidColorBrush x:Key="PanelBorderBrush" Color="#E79494" />
+        <SolidColorBrush x:Key="HeaderForegroundBrush" Color="#0D47A1" />
+
+        <conv:CurrencyConverter x:Key="CurrencyConverter" />
+    </Application.Resources>
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+        <StyleInclude Source="avares://FinanceFlow.Presentation/Styles/GlobalStyles.axaml" />
+
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{DynamicResource ContentBackgroundBrush}" />
+        </Style>
+        <Style Selector="UserControl">
+            <Setter Property="Background" Value="{DynamicResource ContentBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+        </Style>
+
+        <Style Selector="Button:pressed">
+            <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}" />
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="BorderBrush" Value="{DynamicResource HoverBrush}" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="BorderThickness" Value="1.5" />
+        </Style>
+
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="BorderBrush" Value="{DynamicResource HoverBrush}" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="BorderThickness" Value="1.5" />
+        </Style>
+
+        <Style Selector="ComboBox:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style Selector="TextBlock.header">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+        </Style>
+
+        <Style Selector="DataGrid">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CanUserResizeColumns" Value="True" />
+            <Setter Property="RowHeight" Value="40" />
+            <Setter Property="RowHeaderWidth" Value="34" />
+            <Setter Property="MinColumnWidth" Value="60" />
+            <Setter Property="CanUserSortColumns" Value="True" />
+        </Style>
+
+        <Style Selector="DataGridCell">
+            <Setter Property="Foreground" Value="{DynamicResource ContentForegroundBrush}" />
+        </Style>
+
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style Selector="ListBoxItem">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style Selector="ListBoxItem:pointerover">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        </Style>
+
+        <Style Selector="ListBoxItem:selected">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+    </Application.Styles>
+</Application>

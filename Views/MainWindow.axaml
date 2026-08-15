@@ -1,0 +1,149 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FinanceFlow.Presentation.ViewModels"
+        xmlns:views="using:FinanceFlow.Presentation.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converters="using:FinanceFlow.Presentation.Converters"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="750"
+        x:Class="FinanceFlow.Presentation.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="FinanceFlow - Gestor de Contabilidad"
+        Icon="/Assets/logo_principal.ico"
+        Width="1200" Height="800"
+        MinWidth="800" MinHeight="600"
+        Background="{DynamicResource ContentBackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <DockPanel>
+            <!-- Menú lateral -->
+            <Border DockPanel.Dock="Left" Width="230" 
+                    Background="{DynamicResource PrimaryDarkBrush}"
+                    IsVisible="{Binding IsNavOpen}">
+                <DockPanel>
+                    <!-- Cabecera del menú -->
+                    <Border DockPanel.Dock="Top" Padding="20,24,20,28">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="FinanceFlow" Foreground="White" FontSize="22" FontWeight="Bold" />
+                            <TextBlock Text="Gestor de Contabilidad" Foreground="#B3E5FC" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Lista de navegación -->
+                    <ListBox ItemsSource="{Binding NavItems}"
+                             SelectedIndex="{Binding SelectedTab}"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NavItem">
+                                <TextBlock Text="{Binding Header}" FontSize="15" Margin="20,12" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <!-- Estilo para los elementos seleccionados -->
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter Property="Cursor" Value="Hand" />
+                            </Style>
+                            <Style Selector="ListBoxItem:pointerover">
+                                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                            </Style>
+                            <Style Selector="ListBoxItem:selected">
+                                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Style>
+                        </ListBox.Styles>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Contenido principal -->
+            <DockPanel>
+                <!-- Barra superior -->
+                <Border DockPanel.Dock="Top" Padding="0,10,18,10"
+                        Background="{DynamicResource ContentBackgroundBrush}"
+                        BorderBrush="{DynamicResource PanelBorderBrush}" 
+                        BorderThickness="0,0,0,1">
+                    <DockPanel>
+                        <!-- Botón toggle menú -->
+                        <Button DockPanel.Dock="Left" Width="44" Height="44" 
+                                Margin="10,0,0,0"
+                                Command="{Binding ToggleNavCommand}"
+                                Classes="icon-button"
+                                ToolTip.Tip="Mostrar / ocultar menú">
+                            <TextBlock Text="☰" FontSize="20" />
+                        </Button>
+
+                        <!-- Botones de la derecha -->
+                        <StackPanel Orientation="Horizontal" Spacing="8" 
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <!-- Ayuda -->
+                            <Button Width="44" Height="44" 
+                                    Command="{Binding OpenHelpCommand}"
+                                    Classes="icon-button"
+                                    ToolTip.Tip="Ayuda">
+                                <TextBlock Text="?" FontSize="20" FontWeight="Bold" />
+                            </Button>
+
+                            <!-- Toggle modo oscuro -->
+                            <ToggleButton Width="44" Height="44"
+                                          IsChecked="{Binding IsDarkMode, Mode=TwoWay}"
+                                          Classes="icon-button"
+                                          ToolTip.Tip="Tema claro / oscuro">
+                                <TextBlock Text="{Binding IsDarkMode, Converter={x:Static converters:BoolToEmojiConverter.Instance}}"
+                                           FontSize="20" />
+                            </ToggleButton>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Área de vistas -->
+                <Grid>
+                    <Border IsVisible="{Binding IsDashboardTab}" Background="{DynamicResource ContentBackgroundBrush}">
+                        <views:DashboardView DataContext="{Binding Dashboard}" />
+                    </Border>
+                    <Border IsVisible="{Binding IsSimulationTab}" Background="{DynamicResource ContentBackgroundBrush}">
+                        <views:SimulationView DataContext="{Binding Simulation}" />
+                    </Border>
+                    <Border IsVisible="{Binding IsProductsTab}" Background="{DynamicResource ContentBackgroundBrush}">
+                        <views:ProductView DataContext="{Binding Products}" />
+                    </Border>
+                    <Border IsVisible="{Binding IsSalesTab}" Background="{DynamicResource ContentBackgroundBrush}">
+                        <views:ProductSaleView DataContext="{Binding ProductSales}" />
+                    </Border>
+                    <Border IsVisible="{Binding IsSettingsTab}" Background="{DynamicResource ContentBackgroundBrush}">
+                        <views:SettingsView DataContext="{Binding Settings}" />
+                    </Border>
+                    <Border IsVisible="{Binding IsHelpTab}" Background="{DynamicResource ContentBackgroundBrush}">
+                        <views:HelpView DataContext="{Binding Help}" />
+                    </Border>
+                </Grid>
+            </DockPanel>
+        </DockPanel>
+
+        <!-- Pantalla de carga (splash) -->
+        <Border IsVisible="{Binding !IsReady}" ZIndex="10">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0" Color="#0D47A1" />
+                    <GradientStop Offset="1" Color="#1976D2" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="18">
+                <Border Width="120" Height="120" CornerRadius="60" Background="White"
+                        HorizontalAlignment="Center">
+                    <Image Source="/Assets/logo_principal.ico" Width="76" Height="76" Stretch="Uniform"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="FinanceFlow" FontSize="30" FontWeight="Bold"
+                           Foreground="White" HorizontalAlignment="Center" />
+                <TextBlock Text="Gestor de Contabilidad" FontSize="15"
+                           Foreground="#B3E5FC" HorizontalAlignment="Center" />
+                <ProgressBar IsIndeterminate="True" Width="240" Height="6"
+                             Foreground="White" Background="#1E5FA8"
+                             HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

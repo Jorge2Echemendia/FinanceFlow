@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FinanceFlow.Presentation.ViewModels"
+             xmlns:beh="using:FinanceFlow.Presentation.Behaviors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+             x:Class="FinanceFlow.Presentation.Views.ProductSaleView"
+             x:DataType="vm:ProductSaleViewModel">
+    <Grid Margin="10" RowDefinitions="Auto,Auto,*">
+        <Border Grid.Row="0" Margin="0,0,0,5" Padding="10" Background="#FFEBEE" BorderBrush="#D32F2F"
+                BorderThickness="1" CornerRadius="6" IsVisible="{Binding HasError}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#C62828" FontWeight="Bold" />
+        </Border>
+
+        <Border Grid.Row="1" Margin="0,0,0,10" Padding="15" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource CardBackgroundBrush}">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Seguimiento de Ventas por Producto" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource HeaderForegroundBrush}" />
+                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Producto" />
+                        <ComboBox ItemsSource="{Binding Products}"
+                                  SelectedItem="{Binding SelectedProduct}"
+                                  DisplayMemberBinding="{Binding Name}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Frecuencia" />
+                        <ComboBox ItemsSource="{Binding FrequencyOptions}" SelectedIndex="{Binding FrequencyIndex}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Cant. Períodos" />
+                        <TextBox Text="{Binding PeriodCount}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3">
+                        <TextBlock Text="Cant. Esperada/Frec" />
+                        <TextBox Text="{Binding ExpectedQuantityPerPeriod}" />
+                    </StackPanel>
+                </Grid>
+                <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="5">
+                        <TextBlock Text="Desde:" VerticalAlignment="Center" />
+                        <DatePicker SelectedDate="{Binding FilterFrom}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5">
+                        <TextBlock Text="Hasta:" VerticalAlignment="Center" />
+                        <DatePicker SelectedDate="{Binding FilterTo}" />
+                    </StackPanel>
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Bottom">
+                        <Button Content="Limpiar Filtro" Command="{Binding ClearFilterCommand}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
+                        <Button Content="Generar Períodos" Command="{Binding GeneratePeriodsCommand}" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="Exportar CSV" Command="{Binding ExportCsvCommand}" IsVisible="{Binding HasRecords}" />
+                    <Button Content="Exportar PDF" Command="{Binding ExportPdfCommand}" IsVisible="{Binding HasRecords}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <DataGrid Grid.Row="2"
+                  beh:DataGridRowResizeBehavior.EnableRowResize="True"
+                  ItemsSource="{Binding Records}"
+                  IsVisible="{Binding HasRecords}"
+                  MinHeight="150"
+                  AutoGenerateColumns="False"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Período" Binding="{Binding PeriodNumber}" Width="90" />
+                <DataGridTextColumn Header="Inicio" Binding="{Binding StartDate}" Width="170" />
+                <DataGridTextColumn Header="Fin" Binding="{Binding EndDate}" Width="170" />
+                <DataGridTextColumn Header="Cant. Esperada" Binding="{Binding ExpectedQuantity}" Width="140" />
+                <DataGridTextColumn Header="Cant. Real" Binding="{Binding ActualQuantity}" Width="110" />
+                <DataGridTextColumn Header="Ingreso Esperado" Binding="{Binding ExpectedRevenue, Converter={StaticResource CurrencyConverter}}" Width="150" />
+                <DataGridTextColumn Header="Ingreso Real" Binding="{Binding ActualRevenue, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                <DataGridTextColumn Header="Costo Esperado" Binding="{Binding ExpectedCost, Converter={StaticResource CurrencyConverter}}" Width="140" />
+                <DataGridTextColumn Header="Costo Real" Binding="{Binding ActualCost, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                <DataGridTextColumn Header="Ganancia Esperada" Binding="{Binding ExpectedGain, Converter={StaticResource CurrencyConverter}}" Width="160" />
+                <DataGridTextColumn Header="Ganancia Real" Binding="{Binding ActualGain, Converter={StaticResource CurrencyConverter}}" Width="150" />
+                <DataGridTextColumn Header="Pérdida" Binding="{Binding LostRevenue, Converter={StaticResource CurrencyConverter}}" Width="140" />
+                <DataGridTemplateColumn Header="Actualizar" Width="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBox Text="{Binding ActualQuantity}" PlaceholderText="Real" Width="30" />
+                                <Button Content="Guardar" Command="{Binding $parent[DataGrid].DataContext.UpdateActualQuantityCommand}"
+                                        CommandParameter="{Binding}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

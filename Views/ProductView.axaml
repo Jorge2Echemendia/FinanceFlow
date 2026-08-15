@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FinanceFlow.Presentation.ViewModels"
+             xmlns:beh="using:FinanceFlow.Presentation.Behaviors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+             x:Class="FinanceFlow.Presentation.Views.ProductView"
+             x:DataType="vm:ProductViewModel">
+    <Grid Margin="10" RowDefinitions="Auto,Auto,*">
+        <Border Grid.Row="0" Margin="0,0,0,5" Padding="10" Background="#FFEBEE" BorderBrush="#D32F2F"
+                BorderThickness="1" CornerRadius="6" IsVisible="{Binding HasError}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#C62828" FontWeight="Bold" />
+        </Border>
+
+        <Border Grid.Row="1" Margin="0,0,0,10" Padding="15" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource CardBackgroundBrush}">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Gestión de Productos" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource HeaderForegroundBrush}" />
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Nombre" />
+                        <TextBox Text="{Binding NewName}" PlaceholderText="Nombre del producto" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Categoría" />
+                        <TextBox Text="{Binding NewCategory}" PlaceholderText="Categoría" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Precio Unitario" />
+                        <TextBox Text="{Binding NewUnitPrice}" PlaceholderText="0.00" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3">
+                        <TextBlock Text="Costo Unitario" />
+                        <TextBox Text="{Binding NewCostPrice}" PlaceholderText="0.00" />
+                    </StackPanel>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Stock (unidades)" />
+                        <TextBox Text="{Binding NewStock}" PlaceholderText="0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                        <Button Content="Crear Producto" Command="{Binding CreateProductCommand}" />
+                        <Button Content="Actualizar" Command="{Binding UpdateProductCommand}" IsVisible="{Binding IsEditing}" />
+                        <Button Content="Cancelar" Command="{Binding CancelEditCommand}" IsVisible="{Binding IsEditing}" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <DataGrid Grid.Row="2"
+                  beh:DataGridRowResizeBehavior.EnableRowResize="True"
+                  ItemsSource="{Binding Products}"
+                  AutoGenerateColumns="False"
+                  MinHeight="150"
+                  IsReadOnly="True"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Categoría" Binding="{Binding Category}" Width="110" />
+                <DataGridTextColumn Header="Precio" Binding="{Binding UnitPrice, Converter={StaticResource CurrencyConverter}}" Width="100" />
+                <DataGridTextColumn Header="Costo" Binding="{Binding CostPrice, Converter={StaticResource CurrencyConverter}}" Width="100" />
+                <DataGridTextColumn Header="Ganancia/Und" Binding="{Binding GainPerUnit, Converter={StaticResource CurrencyConverter}}" Width="110" />
+                <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="80" />
+                <DataGridTextColumn Header="Creado" Binding="{Binding CreatedAt}" Width="130" />
+                <DataGridTemplateColumn Header="Acciones" Width="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Button Content="Editar" Command="{Binding $parent[DataGrid].DataContext.EditProductCommand}"
+                                        CommandParameter="{Binding}" />
+                                <Button Content="Eliminar" Command="{Binding $parent[DataGrid].DataContext.DeleteProductCommand}"
+                                        CommandParameter="{Binding Id}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

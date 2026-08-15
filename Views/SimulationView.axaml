@@ -1,0 +1,139 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FinanceFlow.Presentation.ViewModels"
+             xmlns:beh="using:FinanceFlow.Presentation.Behaviors"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+             x:Class="FinanceFlow.Presentation.Views.SimulationView"
+             x:DataType="vm:SimulationViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="10" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+            <Border Grid.Row="0" Margin="0,0,0,5" Padding="10" Background="#FFEBEE" BorderBrush="#D32F2F"
+                    BorderThickness="1" CornerRadius="6" IsVisible="{Binding HasError}">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#C62828" FontWeight="Bold" />
+            </Border>
+
+            <Border Grid.Row="1" Margin="0,0,0,10" Padding="15" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource CardBackgroundBrush}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Simulador de Interés Compuesto" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource HeaderForegroundBrush}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="15" RowSpacing="10">
+                        <StackPanel Grid.Row="0" Grid.Column="0">
+                            <TextBlock Text="Nombre de la simulación" />
+                            <TextBox Text="{Binding SimulationName}" PlaceholderText="Mi Simulación" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1">
+                            <TextBlock Text="Capital Inicial" />
+                            <TextBox Text="{Binding InitialCapital}" PlaceholderText="10000" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0">
+                            <TextBlock Text="Tasa de Interés (% por período)" />
+                            <TextBox Text="{Binding InterestRate}" PlaceholderText="5" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1">
+                            <TextBlock Text="Aporte Recurrente" />
+                            <TextBox Text="{Binding RecurringContribution}" PlaceholderText="500" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0">
+                            <TextBlock Text="Frecuencia" />
+                            <ComboBox ItemsSource="{Binding FrequencyOptions}" SelectedIndex="{Binding FrequencyIndex}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1">
+                            <TextBlock Text="Cantidad de Períodos" />
+                            <TextBox Text="{Binding TotalPeriods}" PlaceholderText="12" />
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Ejecutar Simulación" Command="{Binding RunCommand}" />
+                        <Button Content="Exportar CSV" Command="{Binding ExportCsvCommand}" IsVisible="{Binding HasResult}" />
+                        <Button Content="Exportar PDF" Command="{Binding ExportPdfCommand}" IsVisible="{Binding HasResult}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding ResultSummary}" IsVisible="{Binding HasResult}" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2"  Margin="0,10,0,5">
+                <TextBlock  Text="Simulaciones Guardadas" FontSize="16" FontWeight="Bold"
+                            Foreground="{DynamicResource HeaderForegroundBrush}" />
+            </Border>
+
+            <DataGrid Grid.Row="3" Margin="0,0,0,10" MinHeight="150" MaxHeight="320"
+                      beh:DataGridRowResizeBehavior.EnableRowResize="True"
+                      ItemsSource="{Binding SavedSimulations}"
+                      SelectedItem="{Binding SelectedSimulation}"
+                      AutoGenerateColumns="False"
+                      SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="Capital Inicial" Binding="{Binding InitialCapital, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                    <DataGridTextColumn Header="Tasa (%)" Binding="{Binding InterestRate}" Width="90" />
+                    <DataGridTextColumn Header="Aporte" Binding="{Binding RecurringContribution, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                    <DataGridTextColumn Header="Períodos" Binding="{Binding TotalPeriods}" Width="80" />
+                    <DataGridTextColumn Header="Creada" Binding="{Binding CreatedAt}" Width="150" />
+                    <DataGridTemplateColumn Header="Acciones" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Eliminar"
+                                        Command="{Binding $parent[DataGrid].DataContext.DeleteSimulationCommand}"
+                                        CommandParameter="{Binding Id}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Grid.Row="4" Text="Detalle de Períodos" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource HeaderForegroundBrush}" Margin="0,0,0,5"
+                       IsVisible="{Binding HasResult}" />
+
+            <DataGrid Grid.Row="5"
+                      beh:DataGridRowResizeBehavior.EnableRowResize="True"
+                      ItemsSource="{Binding Periods}"
+                      IsVisible="{Binding HasResult}"
+                      MinHeight="150" MaxHeight="320"
+                      AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Período" Binding="{Binding PeriodNumber}" Width="70" />
+                    <DataGridTextColumn Header="Capital Inicial" Binding="{Binding InitialCapital, Converter={StaticResource CurrencyConverter}}" Width="140" />
+                    <DataGridTextColumn Header="Tasa (%)" Binding="{Binding InterestRate}" Width="90" />
+                    <DataGridTextColumn Header="Interés Generado" Binding="{Binding InterestEarned, Converter={StaticResource CurrencyConverter}}" Width="140" />
+                    <DataGridTextColumn Header="Aporte" Binding="{Binding Contribution, Converter={StaticResource CurrencyConverter}}" Width="130" />
+                    <DataGridTextColumn Header="Capital Final" Binding="{Binding FinalCapital, Converter={StaticResource CurrencyConverter}}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Grid.Row="6" Text="Comparar Simulaciones" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource HeaderForegroundBrush}" Margin="0,10,0,5" />
+
+            <Border Grid.Row="7" Margin="0,0,0,10" Padding="15" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource CardBackgroundBrush}">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Simulación A" />
+                            <ComboBox ItemsSource="{Binding SavedSimulations}"
+                                      SelectedItem="{Binding SimulationA}"
+                                      DisplayMemberBinding="{Binding Name}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Simulación B" />
+                            <ComboBox ItemsSource="{Binding SavedSimulations}"
+                                      SelectedItem="{Binding SimulationB}"
+                                      DisplayMemberBinding="{Binding Name}" />
+                        </StackPanel>
+                    </Grid>
+                    <lvc:CartesianChart Height="280"
+                                        Series="{Binding ComparisonSeries}"
+                                        XAxes="{Binding ComparisonXAxes}"
+                                        YAxes="{Binding ComparisonYAxes}"
+                                        LegendPosition="Top" />
+                    <CheckBox Content="Eje X en tiempo real (días)"
+                              IsChecked="{Binding UseRealTimeAxis}"
+                              Margin="10" />
+                    <TextBlock Text="Seleccioná dos simulaciones para comparar su evolución de capital."
+                               Foreground="{DynamicResource SubtleForegroundBrush}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

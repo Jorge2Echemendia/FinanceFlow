@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FinanceFlow.Presentation.ViewModels"
+             xmlns:sys="using:System"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+             x:Class="FinanceFlow.Presentation.Views.HelpView"
+             x:DataType="vm:HelpViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="15" MaxWidth="900" Margin="10" HorizontalAlignment="Left">
+
+            <TextBlock Text="Ayuda" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource HeaderForegroundBrush}" />
+            <TextBlock Text="Guía rápida para entender qué hace la aplicación y cómo se calcula cada resultado."
+                       FontSize="13" Foreground="{DynamicResource SubtleForegroundBrush}" TextWrapping="Wrap" />
+
+            <ItemsControl ItemsSource="{Binding Sections}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HelpSection">
+                        <Expander HorizontalAlignment="Stretch">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Border Width="4" Height="20" CornerRadius="2"
+                                            Background="{DynamicResource PrimaryBrush}"
+                                            VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource HeaderForegroundBrush}"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Expander.Header>
+
+                            <StackPanel Spacing="12" Margin="0,12,0,0">
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource ContentForegroundBrush}" />
+
+                                <ItemsControl ItemsSource="{Binding Formulas}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:HelpFormula">
+                                            <Border Margin="0,0,10,10" Padding="10" CornerRadius="6"
+                                                    BorderThickness="1"
+                                                    BorderBrush="{DynamicResource PanelBorderBrush}"
+                                                    Background="{DynamicResource ContentBackgroundBrush}">
+                                                <StackPanel Spacing="2" MaxWidth="280">
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                                               FontSize="12"
+                                                               Foreground="{DynamicResource SubtleForegroundBrush}" />
+                                                    <TextBlock Text="{Binding Formula}" FontFamily="Consolas"
+                                                               FontSize="13" TextWrapping="Wrap"
+                                                               Foreground="{DynamicResource PrimaryBrush}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <ItemsControl ItemsSource="{Binding Notes}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="sys:String">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <TextBlock Text="•" Foreground="{DynamicResource PrimaryBrush}"
+                                                           FontWeight="Bold" VerticalAlignment="Top" />
+                                                <TextBlock Text="{Binding}" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource ContentForegroundBrush}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Expander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

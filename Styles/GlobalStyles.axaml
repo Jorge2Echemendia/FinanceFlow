@@ -1,0 +1,117 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <!-- Recursos de colores -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#1565C0"/>
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#0D47A1"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#534ACF"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#1976D2"/>
+        <SolidColorBrush x:Key="HoverBrush" Color="#BBDEFB"/>
+        <SolidColorBrush x:Key="ContentBackgroundBrush" Color="#CF5F77E5"/>
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#BFFFFFFF"/>
+        <SolidColorBrush x:Key="ContentForegroundBrush" Color="#212121"/>
+        <SolidColorBrush x:Key="SubtleForegroundBrush" Color="#757575"/>
+        <SolidColorBrush x:Key="PanelBorderBrush" Color="#DBE0E0E0"/>
+        <SolidColorBrush x:Key="HeaderForegroundBrush" Color="#0D47A1"/>
+    </Styles.Resources>
+
+    <!-- Estilos para botones -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+        <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}"/>
+    </Style>
+
+    <Style Selector="Button.outline">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="Padding" Value="14,6"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.outline:pointerover">
+        <Setter Property="Background" Value="{DynamicResource PrimaryLightBrush}"/>
+    </Style>
+
+    <!-- Estilo para tarjetas -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="BoxShadow" Value="0 2 8 0 rgba(0,0,0,0.1)"/>
+    </Style>
+
+    <!-- Estilo para campos de texto -->
+    <Style Selector="TextBox">
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+    </Style>
+    <Style Selector="TextBox:focus">
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+
+    <!-- Estilo para las filas del DataGrid (fondo alternado) -->
+    <Style Selector="DataGridRow:odd">
+        <Setter Property="Background" Value="{DynamicResource PrimaryLightBrush}"/>
+    </Style>
+
+
+    <Style Selector="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="8,6"/>
+    </Style>
+    <Style Selector="DataGridCell">
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Estilos para textos -->
+    <Style Selector="TextBlock.h1">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+    <Style Selector="TextBlock.h2">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource ContentForegroundBrush}"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+    <Style Selector="TextBlock.subtle">
+        <Setter Property="Foreground" Value="{DynamicResource SubtleForegroundBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <!-- Estilo para botones de icono (barra superior) -->
+<Style Selector="Button.icon-button, ToggleButton.icon-button">
+    <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Foreground" Value="{DynamicResource ContentForegroundBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+</Style>
+<Style Selector="Button.icon-button:pointerover, ToggleButton.icon-button:pointerover">
+    <Setter Property="Background" Value="{DynamicResource PrimaryLightBrush}" />
+</Style>
+<Style Selector="ToggleButton.icon-button:checked">
+    <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryDarkBrush}" />
+    <Setter Property="Foreground" Value="White" />
+</Style>
+</Styles>
